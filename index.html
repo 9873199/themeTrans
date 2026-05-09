@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人网站 - 主题切换器</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">个人博客</div>
+        <div class="theme-switcher">
+            <button class="theme-btn" id="themeBtn" title="切换主题">
+                <span class="icon">🌙</span>
+            </button>
+            <div class="theme-panel" id="themePanel">
+                <div class="panel-tabs">
+                    <button class="tab-btn active" data-tab="themes">主题</button>
+                    <button class="tab-btn" data-tab="schedule">定时</button>
+                    <button class="tab-btn" data-tab="favorites">收藏</button>
+                </div>
+                
+                <div class="tab-content active" data-tab="themes">
+                    <h3>预设主题</h3>
+                    <div class="preset-themes" id="presetThemes">
+                        <div class="theme-option" data-theme="light">
+                            <div class="color-preview">
+                                <span style="background-color: #ffffff"></span>
+                                <span style="background-color: #3b82f6"></span>
+                                <span style="background-color: #1f2937"></span>
+                            </div>
+                            <span>浅色主题</span>
+                            <button class="fav-btn" data-fav-action="add" data-theme="light" title="收藏主题">⭐</button>
+                        </div>
+                        <div class="theme-option" data-theme="dark">
+                            <div class="color-preview">
+                                <span style="background-color: #1f2937"></span>
+                                <span style="background-color: #60a5fa"></span>
+                                <span style="background-color: #f9fafb"></span>
+                            </div>
+                            <span>深色主题</span>
+                            <button class="fav-btn" data-fav-action="add" data-theme="dark" title="收藏主题">⭐</button>
+                        </div>
+                        <div class="theme-option" data-theme="contrast">
+                            <div class="color-preview">
+                                <span style="background-color: #000000"></span>
+                                <span style="background-color: #ffd700"></span>
+                                <span style="background-color: #ffff00"></span>
+                            </div>
+                            <span>高对比主题</span>
+                            <button class="fav-btn" data-fav-action="add" data-theme="contrast" title="收藏主题">⭐</button>
+                        </div>
+                    </div>
+                    
+                    <div class="divider"></div>
+                    
+                    <button class="custom-btn" id="customBtn">自定义主题</button>
+                    <div class="custom-panel" id="customPanel">
+                        <div class="color-input">
+                            <label>主色调</label>
+                            <input type="color" id="primaryColor" value="#3b82f6">
+                        </div>
+                        <div class="color-input">
+                            <label>辅助色</label>
+                            <input type="color" id="secondaryColor" value="#10b981">
+                        </div>
+                        <div class="color-input">
+                            <label>背景色</label>
+                            <input type="color" id="bgColor" value="#ffffff">
+                        </div>
+                        <div class="color-input">
+                            <label>文字颜色</label>
+                            <input type="color" id="textColor" value="#1f2937">
+                        </div>
+                        <div class="custom-actions">
+                            <button class="save-btn" id="saveBtn">保存</button>
+                            <button class="fav-current-btn" id="favCurrentBtn">⭐ 收藏</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" data-tab="schedule">
+                    <h3>自动切换设置</h3>
+                    
+                    <div class="schedule-mode">
+                        <label class="radio-item">
+                            <input type="radio" name="scheduleMode" value="none" checked>
+                            <span>关闭自动切换</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="scheduleMode" value="custom">
+                            <span>自定义时间段</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="scheduleMode" value="sunrise">
+                            <span>跟随日出日落</span>
+                        </label>
+                    </div>
+                    
+                    <div class="schedule-settings" id="customSchedule">
+                        <div class="time-input">
+                            <label>日间主题 (浅色)</label>
+                            <input type="time" id="dayStart" value="08:00">
+                        </div>
+                        <div class="time-input">
+                            <label>夜间主题 (深色)</label>
+                            <input type="time" id="nightStart" value="18:00">
+                        </div>
+                    </div>
+                    
+                    <div class="schedule-settings" id="sunriseSchedule">
+                        <div class="location-input">
+                            <button class="location-btn" id="getLocationBtn">📍 获取当前位置</button>
+                        </div>
+                        <div class="coords-input">
+                            <label>纬度</label>
+                            <input type="number" id="latitude" step="0.0001" placeholder="如 39.9042">
+                        </div>
+                        <div class="coords-input">
+                            <label>经度</label>
+                            <input type="number" id="longitude" step="0.0001" placeholder="如 116.4074">
+                        </div>
+                        <div class="sun-info" id="sunInfo">
+                            <span>日出: --:--</span>
+                            <span>日落: --:--</span>
+                        </div>
+                    </div>
+                    
+                    <button class="save-schedule-btn" id="saveScheduleBtn">保存设置</button>
+                </div>
+                
+                <div class="tab-content" data-tab="favorites">
+                    <h3>主题收藏夹 <span class="fav-count" id="favCount">(0/20)</span></h3>
+                    
+                    <div class="favorites-container" id="favoritesContainer">
+                        <div class="empty-favorites">暂无收藏的主题</div>
+                    </div>
+                    
+                    <div class="divider"></div>
+                    
+                    <h3>随机换肤</h3>
+                    <div class="random-settings">
+                        <button class="random-btn" id="randomBtn">🎲 随机换肤</button>
+                        <div class="random-source">
+                            <label class="radio-item">
+                                <input type="radio" name="randomSource" value="presets" checked>
+                                <span>从预设主题</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="randomSource" value="favorites">
+                                <span>从收藏夹</span>
+                            </label>
+                        </div>
+                        <div class="auto-random">
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="autoRandom">
+                                <span>自动换肤</span>
+                            </label>
+                            <select id="randomInterval" disabled>
+                                <option value="1">1 分钟</option>
+                                <option value="5" selected>5 分钟</option>
+                                <option value="10">10 分钟</option>
+                                <option value="30">30 分钟</option>
+                                <option value="60">1 小时</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="divider"></div>
+                    
+                    <h3>最近使用</h3>
+                    <div class="recent-container" id="recentContainer">
+                        <div class="empty-recent">暂无历史记录</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="hero">
+            <h1>欢迎来到我的个人博客</h1>
+            <p>这是一个支持多主题切换的演示网站，使用CSS变量和动画实现平滑过渡效果。</p>
+            <button class="cta-btn">了解更多</button>
+        </section>
+
+        <section class="features">
+            <div class="feature-card">
+                <h3>响应式设计</h3>
+                <p>完美适配各种设备尺寸，从手机到桌面都能获得最佳体验。</p>
+            </div>
+            <div class="feature-card">
+                <h3>多主题支持</h3>
+                <p>支持多种预设主题，还可以自定义您喜欢的配色方案。</p>
+            </div>
+            <div class="feature-card">
+                <h3>平滑动画</h3>
+                <p>主题切换时所有元素都有流畅的过渡动画效果。</p>
+            </div>
+        </section>
+
+        <section class="articles">
+            <h2>最新文章</h2>
+            <article class="article-card">
+                <h3>CSS变量的高级用法</h3>
+                <p class="date">2024年1月15日</p>
+                <p>CSS变量（Custom Properties）是现代Web开发中非常强大的特性。本文将深入探讨如何在实际项目中灵活运用CSS变量...</p>
+                <a href="#" class="read-more">阅读更多</a>
+            </article>
+            <article class="article-card">
+                <h3>JavaScript主题切换最佳实践</h3>
+                <p class="date">2024年1月10日</p>
+                <p>实现一个优雅的主题切换功能需要考虑很多细节：性能优化、无障碍访问、持久化存储等。让我们一起探讨最佳实践...</p>
+                <a href="#" class="read-more">阅读更多</a>
+            </article>
+            <article class="article-card">
+                <h3>localStorage在Web应用中的应用</h3>
+                <p class="date">2024年1月5日</p>
+                <p>Web存储API提供了一种在浏览器中存储数据的简单方式。了解如何安全有效地使用localStorage来持久化用户偏好...</p>
+                <a href="#" class="read-more">阅读更多</a>
+            </article>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 个人博客. 保留所有权利.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

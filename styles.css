@@ -1,0 +1,803 @@
+:root {
+    --primary-color: #3b82f6;
+    --secondary-color: #10b981;
+    --bg-color: #ffffff;
+    --text-color: #1f2937;
+    --card-bg: #f9fafb;
+    --border-color: #e5e7eb;
+    --hover-bg: #f3f4f6;
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.header {
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    transition: color 0.3s ease;
+}
+
+.theme-switcher {
+    position: relative;
+}
+
+.theme-btn {
+    background: none;
+    border: 2px solid var(--border-color);
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    transition: all 0.3s ease;
+    background-color: var(--card-bg);
+}
+
+.theme-btn:hover {
+    background-color: var(--hover-bg);
+    border-color: var(--primary-color);
+    transform: rotate(180deg);
+}
+
+.theme-panel {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: var(--shadow);
+    min-width: 280px;
+    display: none;
+    z-index: 101;
+    transition: all 0.3s ease;
+}
+
+.theme-panel.active {
+    display: block;
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.theme-panel h3 {
+    margin-bottom: 1rem;
+    color: var(--text-color);
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+.preset-themes {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.theme-option {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.theme-option:hover {
+    background-color: var(--hover-bg);
+}
+
+.theme-option.active {
+    background-color: var(--hover-bg);
+    border: 2px solid var(--primary-color);
+}
+
+.color-preview {
+    display: flex;
+    gap: 4px;
+}
+
+.color-preview span {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+    transition: border-color 0.3s ease;
+}
+
+.divider {
+    height: 1px;
+    background-color: var(--border-color);
+    margin: 1rem 0;
+    transition: background-color 0.3s ease;
+}
+
+.custom-btn {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+}
+
+.custom-btn:hover {
+    background-color: var(--secondary-color);
+}
+
+.custom-panel {
+    display: none;
+    margin-top: 1rem;
+}
+
+.custom-panel.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+.color-input {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.color-input label {
+    font-size: 0.875rem;
+    color: var(--text-color);
+    transition: color 0.3s ease;
+}
+
+.color-input input[type="color"] {
+    width: 40px;
+    height: 36px;
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    cursor: pointer;
+    padding: 2px;
+    background: none;
+    transition: border-color 0.3s ease;
+}
+
+.color-input input[type="color"]:hover {
+    border-color: var(--primary-color);
+}
+
+.save-btn {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    margin-top: 0.5rem;
+    transition: background-color 0.3s ease;
+}
+
+.save-btn:hover {
+    background-color: var(--primary-color);
+}
+
+.main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+}
+
+.hero {
+    text-align: center;
+    padding: 4rem 2rem;
+    margin-bottom: 4rem;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: 1.125rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+.cta-btn {
+    padding: 0.875rem 2rem;
+    background-color: white;
+    color: var(--primary-color);
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-bottom: 4rem;
+}
+
+.feature-card {
+    background-color: var(--card-bg);
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.feature-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    transition: color 0.3s ease;
+}
+
+.feature-card p {
+    color: var(--text-color);
+    opacity: 0.8;
+    transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+.articles h2 {
+    color: var(--text-color);
+    margin-bottom: 2rem;
+    font-size: 1.75rem;
+    transition: color 0.3s ease;
+}
+
+.article-card {
+    background-color: var(--card-bg);
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.article-card:hover {
+    transform: translateX(5px);
+    border-color: var(--primary-color);
+}
+
+.article-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    transition: color 0.3s ease;
+}
+
+.article-card .date {
+    color: var(--text-color);
+    opacity: 0.6;
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+    transition: color 0.3s ease;
+}
+
+.article-card p {
+    color: var(--text-color);
+    margin-bottom: 1rem;
+    transition: color 0.3s ease;
+}
+
+.read-more {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.read-more:hover {
+    color: var(--secondary-color);
+}
+
+.footer {
+    background-color: var(--card-bg);
+    border-top: 1px solid var(--border-color);
+    padding: 2rem;
+    text-align: center;
+    color: var(--text-color);
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.theme-panel {
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.panel-tabs {
+    display: flex;
+    gap: 0.25rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.5rem;
+    transition: border-color 0.3s ease;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 0.5rem 0.75rem;
+    background: none;
+    border: none;
+    border-radius: 6px;
+    color: var(--text-color);
+    cursor: pointer;
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+    opacity: 0.6;
+}
+
+.tab-btn:hover {
+    background-color: var(--hover-bg);
+    opacity: 1;
+}
+
+.tab-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+    opacity: 1;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+    animation: fadeIn 0.2s ease;
+}
+
+.theme-option {
+    position: relative;
+    justify-content: space-between;
+}
+
+.fav-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    opacity: 0.3;
+    transition: all 0.2s ease;
+    padding: 0.25rem;
+}
+
+.fav-btn:hover {
+    transform: scale(1.2);
+    opacity: 1;
+}
+
+.fav-btn.favorited {
+    opacity: 1;
+    color: #ffd700;
+}
+
+.custom-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.custom-actions .save-btn,
+.custom-actions .fav-current-btn {
+    flex: 1;
+    margin-top: 0;
+}
+
+.fav-current-btn {
+    padding: 0.75rem;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.fav-current-btn:hover {
+    border-color: var(--primary-color);
+    background-color: var(--hover-bg);
+}
+
+.schedule-mode {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.radio-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.radio-item:hover {
+    background-color: var(--hover-bg);
+}
+
+.radio-item input[type="radio"] {
+    accent-color: var(--primary-color);
+    width: 16px;
+    height: 16px;
+}
+
+.radio-item span {
+    color: var(--text-color);
+    font-size: 0.875rem;
+    transition: color 0.3s ease;
+}
+
+.schedule-settings {
+    display: none;
+    background-color: var(--hover-bg);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.schedule-settings.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+.time-input,
+.coords-input {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.time-input label,
+.coords-input label {
+    font-size: 0.875rem;
+    color: var(--text-color);
+    transition: color 0.3s ease;
+}
+
+.time-input input[type="time"] {
+    padding: 0.5rem;
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.time-input input[type="time"]:hover,
+.time-input input[type="time"]:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+.coords-input input[type="number"] {
+    width: 120px;
+    padding: 0.5rem;
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    transition: all 0.3s ease;
+}
+
+.coords-input input[type="number"]:hover,
+.coords-input input[type="number"]:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+.location-input {
+    margin-bottom: 1rem;
+}
+
+.location-btn {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+}
+
+.location-btn:hover {
+    background-color: var(--secondary-color);
+}
+
+.sun-info {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 0.75rem;
+    padding: 0.75rem;
+    background-color: var(--card-bg);
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.sun-info span {
+    font-size: 0.875rem;
+    color: var(--text-color);
+    transition: color 0.3s ease;
+}
+
+.save-schedule-btn {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+}
+
+.save-schedule-btn:hover {
+    background-color: var(--secondary-color);
+}
+
+.fav-count {
+    font-size: 0.75rem;
+    color: var(--text-color);
+    opacity: 0.6;
+    font-weight: normal;
+    transition: color 0.3s ease;
+}
+
+.favorites-container,
+.recent-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.empty-favorites,
+.empty-recent {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-color);
+    opacity: 0.5;
+    font-size: 0.875rem;
+    transition: color 0.3s ease;
+}
+
+.favorite-item,
+.recent-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border-radius: 8px;
+    background-color: var(--hover-bg);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.favorite-item:hover,
+.recent-item:hover {
+    background-color: var(--card-bg);
+    border: 1px solid var(--primary-color);
+}
+
+.favorite-item .theme-name,
+.recent-item .theme-name {
+    flex: 1;
+    font-size: 0.875rem;
+    color: var(--text-color);
+    transition: color 0.3s ease;
+}
+
+.favorite-item .remove-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.875rem;
+    opacity: 0.5;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.favorite-item .remove-btn:hover {
+    background-color: var(--primary-color);
+    color: white;
+    opacity: 1;
+}
+
+.random-settings {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.random-btn {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.random-btn:hover {
+    background-color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+.random-btn:active {
+    transform: translateY(0);
+}
+
+.random-source {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0;
+    cursor: pointer;
+}
+
+.checkbox-item input[type="checkbox"] {
+    accent-color: var(--primary-color);
+    width: 16px;
+    height: 16px;
+}
+
+.checkbox-item span {
+    color: var(--text-color);
+    font-size: 0.875rem;
+    transition: color 0.3s ease;
+}
+
+.auto-random {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.auto-random select {
+    padding: 0.5rem;
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.auto-random select:hover,
+.auto-random select:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+.auto-random select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.theme-panel::-webkit-scrollbar,
+.favorites-container::-webkit-scrollbar,
+.recent-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.theme-panel::-webkit-scrollbar-track,
+.favorites-container::-webkit-scrollbar-track,
+.recent-container::-webkit-scrollbar-track {
+    background: var(--hover-bg);
+    border-radius: 3px;
+}
+
+.theme-panel::-webkit-scrollbar-thumb,
+.favorites-container::-webkit-scrollbar-thumb,
+.recent-container::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 3px;
+}
+
+.theme-panel::-webkit-scrollbar-thumb:hover,
+.favorites-container::-webkit-scrollbar-thumb:hover,
+.recent-container::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color);
+}
+
+@media (max-width: 768px) {
+    .header {
+        padding: 1rem;
+    }
+    
+    .hero h1 {
+        font-size: 2rem;
+    }
+    
+    .main {
+        padding: 2rem 1rem;
+    }
+    
+    .theme-panel {
+        right: -50px;
+        min-width: 260px;
+    }
+}
